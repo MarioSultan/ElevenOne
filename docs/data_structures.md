@@ -204,3 +204,79 @@ To clone a `Data` instance and ensure underlying NumPy arrays and Quantities are
 ```python
 dataset_copy = dataset.copy()
 ```
+
+---
+
+## 10. Pandas Interoperability (`to_pandas` / `from_pandas`)
+
+`Data` provides built-in methods to convert to and from `pandas.DataFrame` (or `pandas.Series`) while preserving physical units and standard uncertainties ($1\sigma$).
+
+### Converting `Data` to `pandas.DataFrame` (`.to_pandas()`)
+
+Each `Quantity` column is exported as a numeric column named `"name [unit]"`, followed (if it carries uncertainty) by `"name_err"`. This matches the convention expected by `load_data` and `Data.from_pandas`, so a round-trip recovers both units and errors.
+
+```python
+# Default export: units in column names, errors added only when non-zero
+df = dataset.to_pandas()
+
+# Always include error columns, or omit them completely
+df_with_errs = dataset.to_pandas(errors=True)
+df_no_errs   = dataset.to_pandas(errors=False)
+
+# Export raw column names without units or using a custom error suffix
+df_bare = dataset.to_pandas(units=False, err_suffix="_sigma")
+
+# Keep each column's own units instead of applying the active unit scheme
+df_raw_units = dataset.to_pandas(scheme=False)
+```
+
+| Parameter | Type / Options | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `errors` | `"auto"`, `True`, `False` | `"auto"` | `"auto"` adds the error column only when any value is non-zero; `True` always adds it; `False` never adds it. |
+| `units` | `bool` | `True` | If `True`, includes `[unit]` in the column name. |
+| `scheme` | `bool` | `True` | If `True`, expresses quantities in the active unit scheme; if `False`, uses the unit stored in each column. |
+| `err_suffix` | `str` | `"_err"` | Suffix appended to uncertainty column names. |
+
+### Converting `pandas.DataFrame` to `Data` (`Data.from_pandas()`)
+
+Builds a `Data` object from a `pandas.DataFrame` or `pandas.Series` (the index is ignored):
+
+```python
+import pandas as pd
+from elevenone import Data
+from elevenone.basic_units import s, m
+
+# Automatic detection of header/in-cell units and _err columns
+data_restored = Data.from_pandas(df)
+
+# Manually declare units and map an existing column as uncertainties
+raw_df = pd.DataFrame({
+    "t": [0.0, 1.0, 2.0],
+    "x": [0.0, 2.1, 4.0],
+    "dx": [0.1, 0.1, 0.2]
+})
+data_manual = Data.from_pandas(
+    raw_df,
+    units={"t": s, "x": m},
+    errors={"x": "dx"}  # Consumes 'dx' as the error of 'x'
+)
+
+# Treat all columns as plain numbers without parsing headers or cells
+data_plain = Data.from_pandas(raw_df, parse=False)
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `df` | `DataFrame` or `Series` | — | Input table or series to convert (index is ignored). |
+| `units` | `dict`, optional | `None` | Mapping `{"column": Unit}` assigning units (overrides any detected header unit). |
+| `errors` | `dict`, optional | `None` | Mapping `{"column": error}` where `error` is a scalar, array, `Quantity`, or column name in `df`. |
+| `parse` | `bool` | `True` | If `True`, detects units and `_err` columns automatically (same rules as `load_data`). |
+
+### Exporting to CSV / Excel
+
+`Data` also provides `.to_csv()` and `.to_excel()`, which call `.to_pandas()` internally (with `index=False` by default) so exported files can be read back directly with `load_data`:
+
+```python
+dataset.to_csv("results.csv")
+dataset.to_excel("results.xlsx")
+```
