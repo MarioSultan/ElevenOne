@@ -103,6 +103,10 @@ Discover everything you can do with ElevenOne here:
     - [Peak detection](signal/peak_detection.md)
     - [Frecuency domain analysis](signal/frequency_domain_analysis.md)
 
+??? "Scientific figures"
+
+    - Under development
+
 
 ------------------------------------------------------------------------
 
