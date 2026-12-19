@@ -104,6 +104,7 @@ nav:
       - Surface 3D: surface_3D.md
       - Polar plot: polar_plot.md
       - Energy levels diagram: energy_levels.md
+      - Multi series plots: multi_series_plots.md
       - Plots customization: customization.md
 
   - Automated scientific reports:
@@ -124,6 +125,9 @@ nav:
       - Filtering: signal/filtering.md
       - Peak detection: signal/peak_detection.md
       - Frecuency domain analysis: signal/frequency_domain_analysis.md
+
+  - Scientific figures:
+      #- Figures: figures.md
 
 
 # ---------- Custom styling ----------
