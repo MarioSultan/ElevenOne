@@ -2,6 +2,8 @@
 
 Draw several curves in one chart, or split the rows of a table into categories (groups), with the same vocabulary in every plot method.
 
+![Multi-series plots Example](https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/multiple_plots.png)
+
 Without lists and without `by`, every method behaves exactly as before.
 
 ## 1. The three ideas
