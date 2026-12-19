@@ -76,8 +76,9 @@ Discover everything you can do with ElevenOne here:
     - [Vector plot](vector_plot.md)
     - [Scatter 3D](scatter_3D.md)
     - [Surface 3D](surface_3D.md)
-    - [Polar plot](polar_plot.md) NEW
-    - [Energy levels diagram](energy_levels.md) NEW
+    - [Polar plot](polar_plot.md)
+    - [Energy levels diagram](energy_levels.md)
+    - [Multi series plots](multi_series_plots.md) NEW
     - [Plots customization](customization.md)
 
 ??? "Automated scientific reports"
