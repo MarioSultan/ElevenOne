@@ -86,6 +86,7 @@ nav:
       - Data structures: data_structures.md
       - Load data: load_data.md
       - Operations: operations.md
+      - Data explorer: explorer.md
 
   - Plotting:
       - Line plot: plot.md
