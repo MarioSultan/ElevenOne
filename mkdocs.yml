@@ -128,8 +128,8 @@ nav:
       - Peak detection: signal/peak_detection.md
       - Frecuency domain analysis: signal/frequency_domain_analysis.md
 
-  #- Scientific figures:
-      #- Figures: figures.md
+  - Scientific figures:
+      - Figures: figures.md
 
 
 # ---------- Custom styling ----------
