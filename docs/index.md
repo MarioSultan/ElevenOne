@@ -45,6 +45,7 @@ Discover everything you can do with ElevenOne here:
     - [Introduction](introduction_to_elevenone.md)
     - [Installation](installation.md)
     - [Quick start](quick_start_guide.md)
+    - [ElevenOne vs Pandas](elevenone_vs_pandas.md)
 
 ??? "Physical quantities and units"
 
