@@ -4,12 +4,12 @@ Minimalist, publication-ready scientific figures with a single command each. Eve
 **matplotlib** (numpy only; `rdkit` is optional for SMILES) and follows the **active colour scheme** of
 ElevenOne (`Data.set_style`).
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/molecule.png" height="150" alt="molecule">
-  <img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/crystal.png" height="150" alt="crystal">
-  <img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/tunneling.png" height="150" alt="tunneling">
-  <img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/feynman.png" height="150" alt="feynman">
-</p>
+<table align="center"><tr>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/molecule.png" width="230"><br><sub></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/crystal.png" width="230"><br><sub></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/tunneling.png" width="230"><br><sub></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/feynman.png" width="230"><br><sub></sub></td>
+</tr></table>
 
 * **80+ figures** for geometry, mechanics, optics, thermodynamics, electromagnetism, quantum physics, solid state,
   particle/nuclear physics, chemistry, flowcharts and music.
@@ -33,34 +33,36 @@ fg.tunneling(E=2, V0=4, width=1.5, outline=True)   # black and white
 
 * [Concepts](#concepts)
 * [2D geometry](#2d-geometry)
-    - [`polygon`](#polygon), [`triangle`](#triangle), [`rectangle`](#rectangle), [`circle`](#circle), [`ellipse`](#ellipse), [`sketch`](#sketch)
+    * [`polygon`](#polygon), [`triangle`](#triangle), [`rectangle`](#rectangle), [`circle`](#circle), [`ellipse`](#ellipse), [`sketch`](#sketch)
 * [3D geometry](#3d-geometry)
-    - [`cube`](#cube), [`box`](#box), [`prism`](#prism), [`pyramid`](#pyramid), [`cylinder`](#cylinder), [`cone`](#cone), [`sphere`](#sphere), [`platonic`](#platonic), [`polyhedron`](#polyhedron)
+    * [`cube`](#cube), [`box`](#box), [`prism`](#prism), [`pyramid`](#pyramid), [`cylinder`](#cylinder), [`cone`](#cone), [`sphere`](#sphere), [`platonic`](#platonic), [`polyhedron`](#polyhedron)
 * [Mechanics and dynamics](#mechanics-and-dynamics)
-    - [`vectors`](#vectors), [`free_body`](#free_body), [`pendulum`](#pendulum), [`spring_mass`](#spring_mass), [`projectile`](#projectile), [`atwood`](#atwood), [`collision`](#collision), [`orbit`](#orbit), [`doppler`](#doppler), [`lorentz_force`](#lorentz_force), [`phase_portrait`](#phase_portrait), [`lissajous`](#lissajous)
+    * [`vectors`](#vectors), [`free_body`](#free_body), [`pendulum`](#pendulum), [`spring_mass`](#spring_mass), [`projectile`](#projectile), [`atwood`](#atwood), [`collision`](#collision), [`orbit`](#orbit), [`doppler`](#doppler), [`lorentz_force`](#lorentz_force), [`phase_portrait`](#phase_portrait), [`lissajous`](#lissajous)
 * [Waves and optics](#waves-and-optics)
-    - [`wave`](#wave), [`standing_wave`](#standing_wave), [`snell`](#snell), [`lens`](#lens), [`mirror`](#mirror), [`prism_dispersion`](#prism_dispersion), [`diffraction`](#diffraction), [`spectrum`](#spectrum), [`blackbody`](#blackbody)
+    * [`wave`](#wave), [`standing_wave`](#standing_wave), [`snell`](#snell), [`lens`](#lens), [`mirror`](#mirror), [`prism_dispersion`](#prism_dispersion), [`diffraction`](#diffraction), [`spectrum`](#spectrum), [`blackbody`](#blackbody)
 * [Thermodynamics and statistical mechanics](#thermodynamics-and-statistical-mechanics)
-    - [`pv_diagram`](#pv_diagram), [`heat_engine`](#heat_engine), [`maxwell_boltzmann`](#maxwell_boltzmann), [`quantum_statistics`](#quantum_statistics), [`fermi_dirac`](#fermi_dirac), [`boltzmann_levels`](#boltzmann_levels), [`ising`](#ising), [`random_walk`](#random_walk), [`phase_diagram`](#phase_diagram)
+    * [`pv_diagram`](#pv_diagram), [`heat_engine`](#heat_engine), [`maxwell_boltzmann`](#maxwell_boltzmann), [`quantum_statistics`](#quantum_statistics), [`fermi_dirac`](#fermi_dirac), [`boltzmann_levels`](#boltzmann_levels), [`ising`](#ising), [`random_walk`](#random_walk), [`phase_diagram`](#phase_diagram)
 * [Electromagnetism](#electromagnetism)
-    - [`field_lines`](#field_lines), [`magnetic_field`](#magnetic_field), [`circuit`](#circuit), [`phasors`](#phasors), [`em_wave`](#em_wave)
+    * [`field_lines`](#field_lines), [`magnetic_field`](#magnetic_field), [`circuit`](#circuit), [`phasors`](#phasors), [`em_wave`](#em_wave)
 * [Quantum physics](#quantum-physics)
-    - [`particle_in_box`](#particle_in_box), [`schrodinger`](#schrodinger), [`tunneling`](#tunneling), [`wavepacket`](#wavepacket), [`hydrogen_orbital`](#hydrogen_orbital), [`bloch_sphere`](#bloch_sphere), [`bohr_atom`](#bohr_atom), [`energy_levels`](#energy_levels), [`hydrogen_levels`](#hydrogen_levels), [`orbitals`](#orbitals)
+    * [`particle_in_box`](#particle_in_box), [`schrodinger`](#schrodinger), [`tunneling`](#tunneling), [`wavepacket`](#wavepacket), [`hydrogen_orbital`](#hydrogen_orbital), [`bloch_sphere`](#bloch_sphere), [`bohr_atom`](#bohr_atom), [`energy_levels`](#energy_levels), [`hydrogen_levels`](#hydrogen_levels), [`orbitals`](#orbitals)
 * [Solid state](#solid-state)
-    - [`lattice2d`](#lattice2d), [`crystal`](#crystal), [`brillouin_zone`](#brillouin_zone), [`band_structure`](#band_structure), [`band_diagram`](#band_diagram), [`pn_junction`](#pn_junction), [`dos`](#dos), [`phonons`](#phonons), [`bragg`](#bragg)
+    * [`lattice2d`](#lattice2d), [`crystal`](#crystal), [`brillouin_zone`](#brillouin_zone), [`band_structure`](#band_structure), [`band_diagram`](#band_diagram), [`pn_junction`](#pn_junction), [`dos`](#dos), [`phonons`](#phonons), [`bragg`](#bragg)
 * [Particles, relativity and nuclear](#particles-relativity-and-nuclear)
-    - [`feynman`](#feynman), [`spacetime`](#spacetime), [`radioactive_decay`](#radioactive_decay), [`binding_energy`](#binding_energy)
+    * [`feynman`](#feynman), [`spacetime`](#spacetime), [`radioactive_decay`](#radioactive_decay), [`binding_energy`](#binding_energy)
 * [Chemistry](#chemistry)
-    - [`molecule`](#molecule)
+    * [`molecule`](#molecule)
 * [Diagrams](#diagrams)
-    - [`flowchart`](#flowchart)
+    * [`flowchart`](#flowchart)
 * [Music](#music)
-    - [`piano`](#piano), [`guitar_chord`](#guitar_chord), [`fretboard`](#fretboard), [`staff`](#staff), [`circle_of_fifths`](#circle_of_fifths)
+    * [`piano`](#piano), [`guitar_chord`](#guitar_chord), [`fretboard`](#fretboard), [`staff`](#staff), [`circle_of_fifths`](#circle_of_fifths)
 * [Sketch: explicit 2D scenes](#sketch-explicit-2d-scenes)
 * [Explicit molecules](#explicit-molecules)
 * [Staff notation syntax](#staff-notation-syntax)
 * [Explicit construction at a glance](#explicit-construction-at-a-glance)
 * [Helper functions](#helper-functions)
+* [Generating the documentation images](#generating-the-documentation-images)
+* [FAQ and notes](#faq-and-notes)
 
 
 ## Concepts
@@ -109,10 +111,10 @@ colours become black, titles/legends/captions are dropped and highlighted elemen
 instead of colour.
 
 <table align="center"><tr>
-<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/molecule.png" width="230"><br><sub>molecule</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/crystal.png" width="230"><br><sub>crystal</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/hydrogen_orbital.png" width="230"><br><sub>hydrogen_orbital</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/staff_grand.png" width="230"><br><sub>staff_grand</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/outline/molecule.png" width="230"><br><sub>molecule</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/outline/crystal.png" width="230"><br><sub>crystal</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/outline/hydrogen_orbital.png" width="230"><br><sub>hydrogen_orbital</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/MarioSultan/ElevenOne/main/imgs/outline/staff_grand.png" width="230"><br><sub>staff_grand</sub></td>
 </tr></table>
 
 ```python
@@ -4365,7 +4367,7 @@ Most figures take numeric parameters, but these can also be **described explicit
 
 | Function | Description |
 |---|---|
-| `fg.gallery(folder, outline=False, only=None, fmt="png", dpi=200)` | save one example image of every figure |
+| `fg.gallery(folder, outline=False, only=None, fmt="png", dpi=200)` | save one example image of every figure (see [Generating the images](#generating-the-documentation-images)) |
 | `fg.set_style(name)` | change the colour scheme of the whole library (`Data.set_style`) |
 | `fg.set_outline(flag)` | enable/disable outline mode globally |
 | `fg.get_palette(style=None)` | return the active `Palette` (colours and derived tones) |
