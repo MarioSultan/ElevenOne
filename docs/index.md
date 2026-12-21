@@ -60,7 +60,7 @@ Discover everything you can do with ElevenOne here:
     - [Data structures](data_structures.md)
     - [Load data](load_data.md)
     - [Operations](operations.md)
-    - [Data explorer](explorer.md) NEW (v0.8.0)
+    - [Data explorer](explorer.md) NEW – v0.8.0
 
 ??? "Plotting"
 
@@ -80,7 +80,7 @@ Discover everything you can do with ElevenOne here:
     - [Surface 3D](surface_3D.md)
     - [Polar plot](polar_plot.md)
     - [Energy levels diagram](energy_levels.md)
-    - [Multi series plots](multi_series_plots.md) NEW (v0.8.0)
+    - [Multi series plots](multi_series_plots.md) NEW – v0.8.0
     - [Plots customization](customization.md)
 
 ??? "Automated scientific reports"
@@ -108,7 +108,7 @@ Discover everything you can do with ElevenOne here:
 
 ??? "Scientific figures"
 
-    - [Scientific figures](figures.md)
+    - [Figures](figures.md)  NEW – v0.8.0
 
 
 ------------------------------------------------------------------------
