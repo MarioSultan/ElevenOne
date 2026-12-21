@@ -108,7 +108,7 @@ Discover everything you can do with ElevenOne here:
 
 ??? "Scientific figures"
 
-    - Under development (v0.8.0)
+    - [Scientific figures](figures.md)
 
 
 ------------------------------------------------------------------------
