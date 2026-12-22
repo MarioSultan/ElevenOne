@@ -1,4 +1,4 @@
-# **ElevenOne**: *your perfect lab assistant* – `v0.8.0`
+# **ElevenOne**: *your perfect lab assistant* – `v0.8.1`
 
 [![PyPI Downloads](https://img.shields.io/pypi/dm/elevenone)](https://pypistats.org/packages/elevenone)
 [![PyPI Version](https://img.shields.io/pypi/v/elevenone?color=00ccff)](https://pypi.org/project/elevenone/)
