@@ -28,6 +28,8 @@ fg.piano(pressed="C4 E4 G4", key_labels={"C4": "1", "E4": "3", "G4": "5"})
 fg.tunneling(E=2, V0=4, width=1.5, outline=True)   # black and white
 ```
 
+---
+
 
 ## Contents
 
@@ -61,8 +63,9 @@ fg.tunneling(E=2, V0=4, width=1.5, outline=True)   # black and white
 * [Staff notation syntax](#staff-notation-syntax)
 * [Explicit construction at a glance](#explicit-construction-at-a-glance)
 * [Helper functions](#helper-functions)
-* [Generating the documentation images](#generating-the-documentation-images)
-* [FAQ and notes](#faq-and-notes)
+
+
+---
 
 
 ## Concepts
@@ -169,6 +172,9 @@ Figures whose size is specified in inches (flowchart, molecule, piano, staff…)
 the axes they are given. For 3D figures create the axes with `fig.add_subplot(projection="3d")`.
 
 
+---
+
+
 ## Figure catalogue
 
 
@@ -254,6 +260,9 @@ the axes they are given. For 3D figures create the axes with `fig.add_subplot(pr
 | Music | [`fretboard`](#fretboard) | Fretboard showing the notes of a scale, a chord, a list of notes or explicit dots. |
 | Music | [`staff`](#staff) | Music staff with treble/bass clefs, key and time signatures, rests, chords, ties, slurs, beams, dynamics, chord symbols, lyrics and multiple staves. |
 | Music | [`circle_of_fifths`](#circle_of_fifths) | Circle of fifths with major and relative minor keys, key signatures, and the chosen key with its neighbours highlighted. |
+
+
+---
 
 
 ## 2D geometry
