@@ -473,3 +473,24 @@ DEFAULT_STYLES = {
         "error_color": "#c77dff"
     }
 }
+
+__subs__ = {"@bmd":"#380C0D", "@fes":"#8F4518", "@ter":"#B72F1E", "@cca":"#BC3144", "@cct":"#CC2B1D",
+            "@mec":"#DA6A31", "@ffs":"#EE8532", "@elc":"#B59831", "@eng":"#E4C542", "@ast":"#55BA36",
+            "@emg":"#4BA432", "@psi":"#346E1D", "@edc":"#285E36", "@opt":"#5ECD9B", "@fst":"#64D1B4",
+            "@qui":"#56BCB0", "@tgf":"#2A646E", "@alg":"#4DA9D0", "@ead":"#539DDF", "@mcs":"#2D63A6",
+            "@edf":"#2744C2", "@amt":"#0000CB", "@gdf":"#010863", "@asf":"#3B066A", "@fqu":"#7C2FDF",
+            "@vrc":"#7414B4", "@pex":"#C129DA", "@teb":"#EA51BB",
+            "@mds":"#5B42F5", "@uem":"#E7452D"}
+
+for k, v in __subs__.items():
+    DEFAULT_STYLES[k]={
+        "primary": v,
+        "secondary": "#aaaaaa",
+        "facecolor": "#ffffff",
+        "figure_facecolor": "#ffffff",
+        "grid_color": "#ffffff",
+        "text_color": "#000000",
+        "error_color": "#888888"
+    }
+
+#print(DEFAULT_STYLES.keys())
