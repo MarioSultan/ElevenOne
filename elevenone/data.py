@@ -643,6 +643,28 @@ class Data:
         res = {k: (v.var(ddof=ddof) if isinstance(v, Quantity) else np.var(v, ddof=ddof)) for k, v in self._numeric_columns().items()}
         return DataStatsResult(res)
 
+    def _map_numeric(self, on_quantity, on_array):
+        out = self.copy()
+        for name, col in self._numeric_columns().items():
+            out[name] = on_quantity(col) if isinstance(col, Quantity) else on_array(col)
+        return out
+
+    def round(self, decimals=0):
+        """New Data with numeric columns (and their errors) rounded to ``decimals``."""
+        return self._map_numeric(lambda q: q.round(decimals), lambda a: np.round(a, decimals))
+
+    def round_to_error(self, digits=1):
+        """New Data with each value rounded according to its error."""
+        return self._map_numeric(lambda q: q.round_to_error(digits), lambda a: a)
+
+    def sem(self):
+        res = {k: v.sem() for k, v in self._numeric_columns().items() if isinstance(v, Quantity)}
+        return DataStatsResult(res)
+
+    def mean_total(self):
+        res = {k: v.mean_total() for k, v in self._numeric_columns().items() if isinstance(v, Quantity)}
+        return DataStatsResult(res)
+
     def corr(self):
         num_cols = self._numeric_columns()
         data_for_corr = {k: (v.value if isinstance(v, Quantity) else v) for k, v in num_cols.items()}
@@ -2391,6 +2413,29 @@ class Data:
 class DataStatsResult:
     def __init__(self, stats_dict: dict):
         self.stats = stats_dict
+
+    def __getitem__(self, key):
+        return self.stats[key]
+
+    def __iter__(self):
+        return iter(self.stats)
+
+    def __len__(self):
+        return len(self.stats)
+
+    def keys(self):
+        return self.stats.keys()
+
+    def items(self):
+        return self.stats.items()
+
+    def round(self, decimals=0):
+        return DataStatsResult({k: (v.round(decimals) if isinstance(v, Quantity) else np.round(v, decimals))
+                                for k, v in self.stats.items()})
+
+    def round_to_error(self, digits=1):
+        return DataStatsResult({k: (v.round_to_error(digits) if isinstance(v, Quantity) else v)
+                                for k, v in self.stats.items()})
 
     def __repr__(self):
         return "\n".join([f"  {k}: {v}" for k, v in self.stats.items()])
