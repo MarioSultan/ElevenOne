@@ -1,23 +1,27 @@
 from .dimension import *
 import numpy as np
+from fractions import Fraction
 
 _basic_symbols = ["m", "kg", "s", "A", "K", "mol", "cd", "rad"]
 
 
+def _format_exponent(sym, exp):
+    """``sym`` raised to ``exp``: superscripts for integers (2.0 -> ²), ^(p/q) for fractions."""
+    frac = Fraction(float(exp)).limit_denominator(1000)
+    if frac == 1:
+        return sym
+    if frac.denominator == 1:
+        return sym + str(frac.numerator).translate(str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"))
+    return f"{sym}^({frac})"
+
+
 def _format_dimension_symbol(dim_list):
-    superscripts = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
     pos_parts = []
     neg_parts = []
     for sym, exp in zip(_basic_symbols, dim_list):
-        if exp == 0:
+        if abs(exp) < 1e-9:
             continue
-        if exp == 1:
-            part = sym
-        elif exp == -1:
-            part = f"{sym}⁻¹"
-        else:
-            exp_str = str(exp).translate(superscripts)
-            part = f"{sym}{exp_str}"
+        part = _format_exponent(sym, exp)
         
         if exp > 0:
             pos_parts.append(part)
@@ -28,6 +32,28 @@ def _format_dimension_symbol(dim_list):
     if not all_parts:
         return "1"
     return "·".join(all_parts)
+
+
+def _compose(dimension, factor, *terms):
+    """Builds the unit resulting from ``terms``, given as (unit, exponent) pairs."""
+    parts = {}
+    for unit, n in terms:
+        for sym, exp in unit.parts.items():
+            parts[sym] = parts.get(sym, 0) + exp * n
+    parts = {sym: exp for sym, exp in parts.items() if abs(exp) > 1e-9}
+
+    # Coherent SI units (factor 1): base-unit symbol, as before
+    if np.isclose(factor, 1.0, rtol=1e-12, atol=0.0):
+        return Unit(dimension, None, factor)
+
+    out = []
+    for sym, exp in sorted(parts.items(), key=lambda kv: kv[1] < 0):
+        if abs(exp - 1) > 1e-9 and any(c in sym for c in "/·^ ⁰¹²³⁴⁵⁶⁷⁸⁹"):
+            sym = f"({sym})"
+        out.append(_format_exponent(sym, exp))
+    unit = Unit(dimension, "·".join(out) or f"{factor:g}", factor)
+    unit.parts = parts
+    return unit
 
 
 class Unit:
@@ -43,6 +69,7 @@ class Unit:
         self.factor = factor
         self.offset = offset
         self.linear = linear
+        self.parts = {} if self.symbol == "1" else {self.symbol: 1}
 
     def __str__(self):
         return self.symbol
@@ -53,9 +80,7 @@ class Unit:
     def __mul__(self, other):
         if isinstance(other, Unit):
             new_dim = self.dimension * other.dimension
-            return Unit(new_dim,
-                        _format_dimension_symbol(new_dim.dimension),
-                        self.factor * other.factor)
+            return _compose(new_dim, self.factor * other.factor, (self, 1), (other, 1))
         if isinstance(other, (int, float, np.number, np.ndarray, list, tuple)):
             return Quantity(other, self)
 
@@ -66,20 +91,16 @@ class Unit:
     def __truediv__(self, other):
         if isinstance(other, Unit):
             new_dim = self.dimension / other.dimension
-            return Unit(new_dim,
-                        _format_dimension_symbol(new_dim.dimension),
-                        self.factor / other.factor)
+            return _compose(new_dim, self.factor / other.factor, (self, 1), (other, -1))
 
     def __rtruediv__(self, other):
         if isinstance(other, (int, float, np.number, np.ndarray, list, tuple)) and np.all(np.asarray(other) == 1):
             new_dim = DIMENSIONLESS / self.dimension
-            return Unit(new_dim,
-                        _format_dimension_symbol(new_dim.dimension), 1 / self.factor)
+            return _compose(new_dim, 1 / self.factor, (self, -1))
 
     def __pow__(self, n):
         new_dim = self.dimension ** n
-        return Unit(new_dim,
-                    _format_dimension_symbol(new_dim.dimension), self.factor ** n)
+        return _compose(new_dim, self.factor ** n, (self, n))
 
 
 # Standard predefined units for mathematical operations
@@ -93,6 +114,14 @@ DIMENSIONLESS_UNIT = Unit(DIMENSIONLESS, "1", 1.0)
 # None (the default) means "no scheme": every quantity is displayed in the unit it
 # carries, exactly as before. Schemes only affect presentation, never arithmetic.
 _scheme_hook = None
+
+
+def _error_decimals(error, digits):
+    """Decimal place that keeps ``digits`` significant figures of ``error`` (None if unusable)."""
+    if not np.isfinite(error) or error <= 0:
+        return None
+    exponent = int(f"{error:.{digits - 1}e}".split("e")[1])
+    return digits - 1 - exponent
 
 
 def _scheme_view(q):
@@ -143,6 +172,85 @@ class Quantity:
     def __repr__(self):
         q = _scheme_view(self)
         return f"Quantity({q.value!r}, {q.unit!r}, error={q.error!r})"
+
+    def __format__(self, spec):
+        """``f"{q:.2f}"`` formats value and error; ``f"{q:u}"`` or ``f"{q:2u}"`` rounds both
+        to 1 (or 2) significant figures of the error, keeping trailing zeros."""
+        if not spec:
+            return str(self)
+        q = _scheme_view(self)
+        by_error = spec.endswith("u")
+        digits = int(spec[:-1] or 1) if by_error else None
+
+        def one(v, e):
+            if by_error:
+                d = _error_decimals(e, digits)
+                if d is None:
+                    return f"{v}"
+                v, e = np.round(v, d), np.round(e, d)
+                text_v, text_e = f"{v:.{max(d, 0)}f}", f"{e:.{max(d, 0)}f}"
+            else:
+                text_v, text_e = format(v, spec), format(e, spec)
+            return f"({text_v} ± {text_e})" if e != 0 else text_v
+
+        if q.value.ndim == 0:
+            body = one(q.value.item(), q.error.item())
+        else:
+            body = "[" + ", ".join(one(v, e) for v, e in zip(q.value.flat, q.error.flat)) + "]"
+        return f"{body} {q.unit.symbol}"
+
+    # ---- Rounding (for presentation: do not round intermediate results) ----
+
+    def round(self, decimals=0):
+        """Rounds value and error to a number of decimal places."""
+        return Quantity(np.round(self.value, decimals), self.unit, np.round(self.error, decimals))
+
+    def __round__(self, ndigits=None):
+        return self.round(0 if ndigits is None else ndigits)
+
+    def round_to_error(self, digits=1):
+        """Rounds the error to ``digits`` significant figures and the value to the same place.
+        Entries without error are left unchanged."""
+        if digits < 1:
+            raise ValueError("digits must be at least 1.")
+        value = np.array(self.value, dtype=float)
+        error = np.array(self.error, dtype=float)
+        for i in np.ndindex(value.shape):
+            d = _error_decimals(error[i], digits)
+            if d is not None:
+                value[i] = np.round(value[i], d)
+                error[i] = np.round(error[i], d)
+        return Quantity(value, self.unit, error)
+
+    # ---- Laboratory statistics ----
+
+    @property
+    def relative_error(self):
+        """error / |value| (multiply by 100 for a percentage)."""
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return self.error / np.abs(self.value)
+
+    def median(self):
+        """Median of the values (its error is the median of the errors)."""
+        return Quantity(np.median(self.value), self.unit, np.median(self.error))
+
+    def sem(self):
+        """Standard error of the mean from the scatter of the data (ddof=1)."""
+        if self.value.size < 2:
+            raise ValueError("At least two measurements are needed.")
+        return Quantity(np.std(self.value, ddof=1) / np.sqrt(self.value.size), self.unit)
+
+    def mean_total(self):
+        """Mean whose error adds in quadrature the propagated errors and the standard error."""
+        mean = self.mean()
+        return Quantity(mean.value, self.unit, np.hypot(mean.error, self.sem().value))
+
+    def weighted_mean(self):
+        """Mean weighted by 1/error². All errors must be positive."""
+        if np.any(self.error <= 0):
+            raise ValueError("All errors must be positive.")
+        w = 1.0 / self.error**2
+        return Quantity(np.sum(w * self.value) / np.sum(w), self.unit, np.sqrt(1.0 / np.sum(w)))
 
     def __array__(self, dtype=None, copy=None):
         arr = np.asarray(self.value, dtype=dtype)
@@ -251,8 +359,7 @@ class Quantity:
         val = arr / self.value
         with np.errstate(divide="ignore", invalid="ignore"):
             err = np.abs(arr / self.value**2) * self.error
-        inv_dim = DIMENSIONLESS / self.unit.dimension
-        inv_unit = Unit(inv_dim, None, 1 / self.unit.factor)
+        inv_unit = self.unit ** -1
         return Quantity(val, inv_unit, err)
 
     def __pow__(self, n):
