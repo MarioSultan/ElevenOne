@@ -24,7 +24,6 @@ _ACTIVE_LOADERS = []
 
 
 def _extract_units_from_source(source):
-    """Extrae pares {nombre_o_simbolo: Unit} desde un módulo, dict o iterable."""
     found = {}
     if isinstance(source, dict):
         items = source.items()
@@ -43,7 +42,6 @@ def _extract_units_from_source(source):
 
 
 def register_units(source):
-    """Registra unidades (desde un módulo, dict o colección de Unit) para el parser de load_data."""
     new_units = _extract_units_from_source(source)
     if not new_units:
         return
@@ -140,7 +138,6 @@ class Loader:
         _ACTIVE_LOADERS.append(self)
 
     def add_units(self, units_map):
-        """Añade nuevas unidades en caliente al registro de este Loader."""
         if not units_map:
             return
         self.unit_registry.update(units_map)
@@ -175,6 +172,8 @@ class Loader:
                 if isinstance(node.op, ast.Mult):
                     return left * right
                 if isinstance(node.op, ast.Div):
+                    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+                        return left / right
                     if left == 1:
                         return 1 / right if isinstance(right, Unit) else None
                     return left / right
